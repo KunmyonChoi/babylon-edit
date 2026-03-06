@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaussian Splatting + WebXR + Hand Tracking</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+    #renderCanvas {
+      width: 100%; height: 100%;
+      touch-action: none; outline: none;
+    }
+    #handVideo {
+      position: fixed; bottom: 10px; right: 10px;
+      width: 240px; height: 180px;
+      border: 2px solid #0ff; border-radius: 8px;
+      z-index: 100; transform: scaleX(-1);
+      object-fit: cover;
+    }
+    #handCanvas {
+      position: fixed; bottom: 10px; right: 10px;
+      width: 240px; height: 180px;
+      z-index: 101; pointer-events: none;
+      transform: scaleX(-1);
+    }
+    #ui-overlay {
+      position: fixed; top: 10px; left: 10px;
+      z-index: 200; color: #0ff;
+      font-family: 'Segoe UI', monospace; font-size: 14px;
+      background: rgba(0,0,0,0.6); padding: 12px 16px;
+      border-radius: 8px; border: 1px solid #0ff3;
+      max-width: 360px;
+    }
+    #ui-overlay h3 { margin-bottom: 6px; font-size: 15px; }
+    #ui-overlay .status { color: #8f8; }
+    #ui-overlay .warn { color: #fa0; }
+    #ui-overlay button {
+      display: block; margin: 6px 0;
+      padding: 6px 14px; border: 1px solid #0ff;
+      background: #0ff1; color: #0ff;
+      border-radius: 4px; cursor: pointer; font-size: 13px;
+    }
+    #ui-overlay button:hover { background: #0ff3; }
+  </style>
+</head>
+<body>
+  <canvas id="renderCanvas"></canvas>
+  <video id="handVideo" autoplay playsinline></video>
+  <canvas id="handCanvas"></canvas>
+
+  <div id="ui-overlay">
+    <h3>Gaussian Splatting + WebXR Test</h3>
+    <div id="statusText">Initializing...</div>
+    <button id="btnToggleHand">Start Hand Tracking</button>
+    <button id="btnSpawnBox">Spawn Physics Box</button>
+    <button id="btnEnterXR">Enter WebXR (AR)</button>
+    <button id="btnLoadSplat">Load .splat / .ply</button>
+    <input type="file" id="fileInput" accept=".splat,.ply,.spz" style="display:none" />
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
